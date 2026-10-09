@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cream text-ink antialiased relative min-h-screen overflow-x-hidden;
+  }
+  
+  /* Add the paper grain overlay to the entire body */
+  body::before {
+    content: "";
+    @apply absolute inset-0 pointer-events-none z-[-1] opacity-50 bg-paper-grain mix-blend-multiply;
+    position: fixed;
+  }
+}
+
+@layer utilities {
+  .stitched-border {
+    position: relative;
+    border: 1px solid transparent;
+  }
+  
+  .stitched-border::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 2px dashed rgba(22, 56, 43, 0.15);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+
+/* Lenis */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
