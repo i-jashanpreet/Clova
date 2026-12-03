@@ -64,3 +64,27 @@ export const Sneaker = ({ className = "", fill = "#9CCB3B" }) => (
     <circle cx="40" cy="25" r="2" fill="#16382B" />
   </svg>
 );
+
+export const FoldedStack = ({ className = "" }) => (
+  <svg width="88" height="64" viewBox="0 0 88 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    {/* Bottom layer */}
+    <rect x="6" y="42" width="76" height="16" rx="5" fill="#6CB6E8" {...GarmentProps} />
+    <path d="M22 42V58M66 42V58" {...GarmentProps} strokeDasharray="3 3" />
+    {/* Middle layer */}
+    <rect x="10" y="25" width="68" height="16" rx="5" fill="#C5E063" {...GarmentProps} />
+    <path d="M26 25V41" {...GarmentProps} />
+    {/* Top layer */}
+    <rect x="14" y="8" width="60" height="16" rx="5" fill="#E2704A" {...GarmentProps} />
+    <path d="M36 8C40 13 48 13 52 8" {...GarmentProps} />
+  </svg>
+);
+
+export const SwapBox = ({ className = "" }) => (
+  <svg width="78" height="64" viewBox="0 0 78 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+    <rect x="8" y="18" width="62" height="40" rx="6" fill="#EADFC8" {...GarmentProps} />
+    <path d="M8 28H70" {...GarmentProps} />
+    <path d="M28 18L32 8H46L50 18" fill="#F7F2E8" {...GarmentProps} />
+    {/* Leaf mark */}
+    <path d="M39 49C39 49 33 44 33 38C33 35 36 33 39 33C42 33 45 35 45 38C45 44 39 49 39 49Z" fill="#2F8F5B" {...GarmentProps} />
+  </svg>
+);
