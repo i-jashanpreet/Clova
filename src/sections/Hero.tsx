@@ -1,8 +1,7 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import gsap from 'gsap';
-import { Play } from 'lucide-react';
 import { Hanger, Jacket, Dress, Jeans, Tshirt, Scarf } from '../components/illustrations/Garments';
-import { cn } from '../lib/utils';
 
 const GarmentItem = ({ Garment, delay, label, x, y, rotate }: any) => {
   const itemRef = useRef<HTMLDivElement>(null);
@@ -74,8 +73,8 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative min-h-screen pt-32 pb-20 flex flex-col justify-center">
-      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-20">
+    <section className="relative min-h-screen pt-32 pb-10 flex flex-col justify-between overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-30 my-auto">
         
         {/* Left: Copy */}
         <div className="flex flex-col items-start">
@@ -100,15 +99,13 @@ const Hero = () => {
           </p>
           
           <div className="flex flex-wrap items-center gap-4">
-            <button className="bg-forest text-cream font-sans text-lg font-medium py-4 px-8 rounded-full hover:bg-leaf transition-all duration-300 shadow-paper hover:-translate-y-1 relative overflow-hidden group">
+            <Link
+              to="/add-clothes"
+              className="inline-block bg-forest text-cream font-sans text-lg font-medium py-4 px-8 rounded-full hover:bg-leaf transition-all duration-300 shadow-paper hover:-translate-y-1 relative overflow-hidden group"
+            >
               <span className="relative z-10">Add your clothes</span>
               <div className="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-cream/20 to-transparent -translate-x-full group-hover:animate-[shine_1.5s_ease-in-out_infinite]"></div>
-            </button>
-            
-            <button className="bg-transparent text-forest border-2 border-forest/20 font-sans text-lg font-medium py-3.5 px-6 rounded-full hover:border-forest transition-all duration-300 flex items-center gap-2">
-              <Play className="w-5 h-5 fill-forest" />
-              See how it works
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -137,7 +134,7 @@ const Hero = () => {
       </div>
 
       {/* Infinite Marquee */}
-      <div className="absolute bottom-10 left-[-10%] right-[-10%] w-[120%] -rotate-2 bg-leaf text-cream py-4 overflow-hidden shadow-paper z-20">
+      <div className="relative mt-16 left-[-10%] w-[120%] -rotate-2 bg-leaf text-cream py-4 overflow-hidden shadow-paper z-20">
         <div className="flex w-max animate-[marquee_20s_linear_infinite]">
           {[...Array(3)].map((_, i) => (
             <div key={i} className="flex items-center gap-8 px-4 font-serif text-2xl uppercase tracking-widest whitespace-nowrap">

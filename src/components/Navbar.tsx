@@ -39,6 +39,7 @@ const Navbar = () => {
     { name: 'About', path: '/about' },
     { name: 'Marketplace', path: '/marketplace' },
     { name: 'How It Works', path: '/how-it-works' },
+    { name: 'Garage', path: '/garage', badgeText: 'Soon' },
     { name: 'My Clothes', path: '/my-clothes', badge: userItems.length }
   ];
 
@@ -81,6 +82,18 @@ const Navbar = () => {
                   )}
                   <span className="relative z-10 flex items-center gap-1.5">
                     {link.name}
+                    {link.badgeText && (
+                      <span
+                        className={cn(
+                          "text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded-full font-bold leading-none",
+                          isActive
+                            ? "bg-lime text-forest"
+                            : "bg-pathways-upcycle/80 text-forest"
+                        )}
+                      >
+                        {link.badgeText}
+                      </span>
+                    )}
                     {(link.badge ?? 0) > 0 && user && link.name === 'My Clothes' && (
                       <span className="bg-terracotta text-cream text-[10px] w-4 h-4 rounded-full flex items-center justify-center">
                         {link.badge}
@@ -167,12 +180,17 @@ const Navbar = () => {
                   <Link
                     to={link.path}
                     className={cn(
-                      "font-serif text-4xl hover:text-leaf transition-colors block",
+                      "font-serif text-4xl hover:text-leaf transition-colors flex items-center gap-3",
                       location.pathname === link.path ? "text-leaf" : "text-forest"
                     )}
                     onClick={() => setIsOpen(false)}
                   >
-                    {link.name}
+                    <span>{link.name}</span>
+                    {link.badgeText && (
+                      <span className="bg-pathways-upcycle text-forest text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded-full font-bold">
+                        {link.badgeText}
+                      </span>
+                    )}
                   </Link>
                 </motion.div>
               ))}

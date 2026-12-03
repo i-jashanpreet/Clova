@@ -81,10 +81,61 @@ export const initialMarketplaceItems = generateItems();
 
 // We will also keep the mock data for testimonials, NGOs, FAQs, Ideas
 export const testimonials = [
-  { id: 1, text: "I had a pile of clothes sitting in my room for months. Clova made it so easy to figure out what to do with them. Half went to a local charity, and I upcycled the rest!", author: "Sarah T.", role: "Swapped 15 items", color: "bg-lime text-forest", rotate: -3 },
-  { id: 2, text: "The marketplace is a goldmine. I found a vintage jacket that fits perfectly, and knowing it was saved from a landfill makes it even better.", author: "Marcus J.", role: "Avid thrifter", color: "bg-cream text-forest", rotate: 2 },
-  { id: 3, text: "As a designer who upcycles, this platform gives me a steady stream of materials. It's completely changed how I source fabric.", author: "Elena R.", role: "Upcycle Creator", color: "bg-terracotta text-cream", rotate: -1 },
-  { id: 4, text: "Finally, a platform that doesn't just say 'recycle' but actually shows you how and where. The 5 pathways concept is brilliant.", author: "David L.", role: "Sustainability Advocate", color: "bg-pathways-reuse text-forest", rotate: 4 }
+  {
+    id: 1,
+    text: "I had a pile of clothes sitting in my room for months. Clova made it so easy to figure out what to do with them. Half went to a local charity, and I upcycled the rest!",
+    author: "Sarah T.",
+    role: "Swapped 15 items",
+    pathway: "Donate & Upcycle",
+    impact: "15 items saved",
+    location: "Mumbai",
+    color: "bg-lime text-forest",
+    rotate: -2,
+  },
+  {
+    id: 2,
+    text: "The marketplace is a goldmine. I found a vintage denim jacket that fits perfectly, and knowing it was saved from a landfill makes wearing it feel even better.",
+    author: "Marcus J.",
+    role: "Avid thrifter",
+    pathway: "Resell",
+    impact: "6 kg CO₂ avoided",
+    location: "Bengaluru",
+    color: "bg-white text-forest",
+    rotate: 2,
+  },
+  {
+    id: 3,
+    text: "As a designer who upcycles, this platform gives me a steady stream of quality fabrics. It's completely changed how I source materials for new collections.",
+    author: "Elena R.",
+    role: "Upcycle Creator",
+    pathway: "Upcycle",
+    impact: "12 kg fabric reused",
+    location: "Delhi",
+    color: "bg-terracotta text-cream",
+    rotate: -1.5,
+  },
+  {
+    id: 4,
+    text: "Finally, a platform that doesn't just say 'recycle' but actually shows you how and where. The 5 pathways concept makes circular fashion effortless.",
+    author: "David L.",
+    role: "Sustainability Advocate",
+    pathway: "Recycle",
+    impact: "2,400L water saved",
+    location: "Pune",
+    color: "bg-pathways-reuse text-forest",
+    rotate: 2.5,
+  },
+  {
+    id: 5,
+    text: "Passed on my son's outgrown winter jackets in a neighborhood swap and found two pairs of sturdy jeans in return. Zero shipping, zero waste.",
+    author: "Priya M.",
+    role: "Community Member",
+    pathway: "Reuse",
+    impact: "9 items swapped",
+    location: "Chennai",
+    color: "bg-forest text-cream",
+    rotate: -2,
+  },
 ];
 
 export const faqs = [

@@ -16,6 +16,7 @@ import About from './pages/About';
 import Marketplace from './pages/Marketplace';
 import ItemDetail from './pages/ItemDetail';
 import HowItWorks from './pages/HowItWorks';
+import Garage from './pages/Garage';
 import MyClothes from './pages/MyClothes';
 import AddClothes from './pages/AddClothes';
 import Login from './pages/Login';
@@ -54,6 +55,7 @@ const AnimatedRoutes = () => {
         <Route path="/marketplace" element={<PageTransition><Marketplace /></PageTransition>} />
         <Route path="/marketplace/:id" element={<PageTransition><ItemDetail /></PageTransition>} />
         <Route path="/how-it-works" element={<PageTransition><HowItWorks /></PageTransition>} />
+        <Route path="/garage" element={<PageTransition><Garage /></PageTransition>} />
         <Route path="/my-clothes" element={<PageTransition><MyClothes /></PageTransition>} />
         <Route path="/add-clothes" element={<PageTransition><AddClothes /></PageTransition>} />
         <Route path="/login" element={<PageTransition><Login /></PageTransition>} />
